@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ShockChain · 第一人称电击战斗原型 | Josie Z.</title>
-<meta name="description" content="观看 ShockChain 实机演示，在线阅读战斗系统设计文档，下载 Windows 试玩版。用连锁电击同时击中多台机器人，留意它们受击后的加速追击。">
+<title>ShockChain · 电击战斗系统设计与实现 | Josie Z.</title>
+<meta name="description" content="ShockChain 是基于 UE5 开发的第一人称战斗原型。设计文档结合实机画面和试玩记录，介绍连锁电击、敌人追击与射击节奏的设计取舍。">
 <meta name="theme-color" content="#090d16">
 <link rel="icon" href="planet.webp">
 <style>
@@ -65,8 +65,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <main>
 <section class="hero">
 <div class="copy"><div class="heading"><div class="tag">UE 5.8　 /　C++　 /　BLUEPRINT</div>
-<h1><span>SHOCKCHAIN</span></h1><h2>第一人称电击战斗原型</h2></div>
-<p class="intro">一枪可以击中多台机器人。电流在它们之间跳跃，受击的机器人也会短暂加速，向你逼近。</p>
+<h1><span>SHOCKCHAIN</span></h1><h2>电击战斗系统设计与实现</h2></div>
+<p class="intro">玩家可以优先击杀近处的敌人，也可以向敌群开枪，利用连锁电击造成更高的总伤害。由于受击的敌人会短暂加速，一枪命中的敌人越多，玩家面临的追击压力也可能越大。</p>
 <div class="actions"><div class="action-links"><a class="download" id="download" href="https://github.com/Josie-XX/ShockChainStudy/releases/latest/download/ShockChain-Windows.zip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Windows 试玩版</a>
 <a class="design" href="ShockChain-Design.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="在线查看战斗系统设计文档，PDF 共 25 页，在新标签页打开">设计文档 <small>PDF</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <p class="note">Win64 · 484 MB　解压后运行 ShockChainStudy.exe</p></div></div>
@@ -75,15 +75,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div class="poster" hidden><button type="button" aria-label="播放实机演示"><span class="play"><i><svg viewBox="0 0 20 20" fill="#0c1020" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg></i>播放实机演示 <small>00:45</small></span></button><img class="stamp" src="planet.webp" alt=""></div></div>
 </section>
 <section class="controls" aria-label="试玩操作"><strong>试玩操作</strong>
-<span class="control"><kbd>W A S D</kbd>移动</span><span class="control"><kbd>左键</kbd>点射 / 按住连射</span>
+<span class="control"><kbd>W A S D</kbd>移动</span><span class="control"><kbd>左键</kbd>点射 / 长按连射</span>
 <span class="control"><kbd>B</kbd>切换敌人加速模式</span><span class="control"><kbd>R</kbd>结算后重开</span></section>
 <section class="details" aria-label="个人设计与实现">
-<article><h3><small>01</small>连锁电击</h3><p>每次电流跳转时重新检查距离、遮挡和存活状态。同一次连锁不会重复命中同一目标。</p></article>
-<article><h3><small>02</small>敌人追击</h3><p>同一入口的机器人左右错开，接近玩家时排成浅弧。这样既能看清电弧的走向，也能辨认哪台机器人正在蓄力。</p></article>
-<article><h3><small>03</small>战斗节奏</h3><p>点射和连射共用八格能量。按 B 切换加速模式，观察受击后是一台机器人率先冲出，还是整群同时压近。</p></article>
+<article><h3><small>01</small>连锁电击的目标选择</h3><p>追击时，敌人之间的距离不断变化。每次传导前，系统都会从刚命中的敌人周围 4 米内重新选敌，排除已死亡、被遮挡或本次已命中的敌人，再选择最近的目标。</p></article>
+<article><h3><small>02</small>追击路线与敌人站位</h3><p>敌人沿同一路线追击时，前排容易挡住后排。若过于分散，又很难触发连锁。调整后，敌人从两侧接近，在玩家面前排成浅弧，相邻敌人的间距尽量控制在 4 米以内。</p></article>
+<article><h3><small>03</small>射击节奏与资源管理</h3><p>初版中，长按会逐渐提高射速，敌人往往还没进入攻击范围就被击杀。调整后，点按与长按共用射击冷却和八格能量。能量耗尽时，玩家需要走位或借助掩体躲避攻击。</p></article>
 </section>
 </main>
-<footer><span>个人项目 · 基于 Unreal Engine 第一人称模板开发</span>
+<footer><span>个人项目 · 基于 Unreal Engine 5 第一人称模板开发</span>
 <span>视频配乐　<a href="https://www.scottbuckley.com.au/library/adrift-among-infinite-stars/">Adrift Among Infinite Stars · Scott Buckley</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　节选、混音及淡入淡出</span></footer>
 <script>
 const video=document.querySelector('video'),cover=document.querySelector('.poster'),play=cover.querySelector('button');
