@@ -60,10 +60,22 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.role{order:4;max-width:none}.actions{order:5}.action-links a{width:auto;flex:1}}
 @media(min-width:801px) and (max-width:1100px),(max-width:392px){.action-links .download svg{display:none}.action-links a{padding-inline:6px;gap:5px}}
 @media(min-width:801px) and (max-width:900px),(max-width:365px){.action-links{flex-direction:column}.action-links a{width:100%}}
+
+.tools,.languages{display:flex;align-items:center}.tools{gap:28px}
+.languages{gap:16px;font-size:14px;font-weight:500}
+.languages a{display:inline-block;color:#bfcbe1;padding:9px 0;border-bottom:2px solid transparent}
+.languages a:hover{color:#fff}.languages [aria-current]{border-color:#e0eaff;color:#fff}
+:lang(en) h2{letter-spacing:0}:lang(en) .intro{line-height:1.7}
+html[lang="en"] .action-links a{padding-inline:14px;font-size:15px;gap:8px}
+html[lang="en"] .control{line-height:1.45}
+@media(min-width:801px) and (max-width:1150px){html[lang="en"] .action-links a{width:100%}}
+@media(max-width:800px){.tools{gap:15px}.languages{font-size:13px;gap:12px}.id{display:none}
+html[lang="en"] .action-links a{padding-inline:7px;font-size:14px}html[lang="en"] .controls{grid-template-columns:1fr 1.42fr}}
+@media(max-width:430px){html[lang="en"] .action-links{flex-direction:column}html[lang="en"] .action-links a{width:100%}html[lang="en"] .controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><nav><a href="https://josie-xx.github.io/jojoxzz-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>个人主页</a></nav><div class="id"><b>Josie Z.</b> GAMEPLAY</div></header>
+<header><nav><a href="https://josie-xx.github.io/jojoxzz-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>个人主页</a></nav><div class="tools"><div class="id"><b>Josie Z.</b> GAMEPLAY</div><nav class="languages" aria-label="语言 / Language"><a lang="zh-CN" hreflang="zh-CN" href="index.html" aria-current="page">中文</a><a lang="en" hreflang="en" href="en.html">English</a></nav></div></header>
 <main>
 <section class="hero">
 <div class="copy"><div class="heading"><div class="tag">UE 5.8　 /　C++　 /　BLUEPRINT</div>
@@ -94,5 +106,16 @@ cover.hidden=false;
 play.onclick=()=>{cover.hidden=true;video.focus();video.play().catch(()=>{video.controls=true})};
 video.addEventListener('ended',()=>{video.currentTime=0;cover.hidden=false;play.focus({preventScroll:true})});
 if(location.protocol==='file:')document.getElementById('download').href='../ShockChain-Windows.zip';
+const other=document.querySelector('.languages a:not([aria-current])');
+other.addEventListener('click',()=>{
+ if(video.currentTime>0&&!video.ended)other.hash='t='+video.currentTime.toFixed(2)+(video.paused?'':'&play=1');
+ else other.hash='';
+});
+const state=new URLSearchParams(location.hash.slice(1)),seek=Number(state.get('t'));
+if(seek>0&&seek<45){
+ cover.hidden=true;
+ video.currentTime=seek;
+ if(state.get('play')==='1')video.play().catch(()=>{video.controls=true});
+}
 </script>
 </body></html>
